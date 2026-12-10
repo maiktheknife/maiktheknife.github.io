@@ -14,12 +14,13 @@ export const ogLocales: Record<Lang, string> = {
 
 export const ui = {
 	de: {
-		'meta.title': 'Max Menzel – Java-Entwickler & DevOps Engineer (AWS)',
+		'meta.title': 'Max Menzel – Software & DevOps Engineer in Berlin (Java, AWS)',
 		'meta.description':
-			'Software- & DevOps-Engineer mit 15+ Jahren IT-Erfahrung: Java-Backends mit Spring Boot, AWS-Architektur, Kubernetes und Infrastructure as Code.',
+			'Software & DevOps Engineer in Berlin, remote oder hybrid: 15+ Jahre IT-Erfahrung mit Java-Backends, Spring Boot, AWS, Kubernetes und Infrastructure as Code.',
 		'hero.tagline': 'Vom Code bis zum Cluster: Java-Entwicklung, AWS und Infrastructure as Code.',
 		'hero.photoAlt': 'Porträt von Max Menzel',
 		'hero.stack': 'Kernstack',
+		'hero.location': 'Berlin · remote oder hybrid',
 		'cta.contact': 'Kontakt',
 		'cta.cv': 'Lebenslauf (PDF)',
 		'link.github': 'GitHub-Profil',
@@ -69,10 +70,11 @@ export const ui = {
 	en: {
 		'meta.title': 'Max Menzel – Software & DevOps Engineer (Java, AWS, Kubernetes)',
 		'meta.description':
-			'Software & DevOps engineer with 15+ years in IT: Java backends with Spring Boot, AWS architecture, Kubernetes and infrastructure as code.',
+			'Software & DevOps engineer in Berlin, remote or hybrid: 15+ years in IT with Java backends, Spring Boot, AWS, Kubernetes and infrastructure as code.',
 		'hero.tagline': 'From code to cluster: Java development, AWS and infrastructure as code.',
 		'hero.photoAlt': 'Portrait of Max Menzel',
 		'hero.stack': 'Core stack',
+		'hero.location': 'Berlin · remote or hybrid',
 		'cta.contact': 'Contact',
 		'cta.cv': 'CV (PDF)',
 		'link.github': 'GitHub profile',

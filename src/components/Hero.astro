@@ -38,6 +38,7 @@ const profiles = [
 		<span class="visually-hidden"> – </span>
 		<span class="role">{SITE.role}</span>
 	</h1>
+	<p class="location">{t('hero.location')}</p>
 	<p class="tagline">{t('hero.tagline')}</p>
 	<ul class="tags stack" aria-label={t('hero.stack')}>
 		{heroStack.map((tech) => <li>{tech}</li>)}
@@ -101,6 +102,12 @@ const profiles = [
 	.role {
 		color: var(--color-accent);
 		font-size: 0.5em;
+		font-weight: 600;
+	}
+
+	.location {
+		margin: 0;
+		color: var(--color-muted);
 		font-weight: 600;
 	}
 

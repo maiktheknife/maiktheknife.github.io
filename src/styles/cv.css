@@ -73,6 +73,11 @@ p {
 	font-weight: 600;
 }
 
+.location {
+	margin: 0 0 2mm;
+	color: var(--muted);
+}
+
 .contact {
 	display: flex;
 	flex-wrap: wrap;

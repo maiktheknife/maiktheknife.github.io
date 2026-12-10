@@ -42,20 +42,20 @@ export const keyFacts: Localized[] = [
 export const about: Record<Lang, string[]> = {
 	de: [
 		'Ich bin seit 2010 in der IT: angefangen mit der Ausbildung zum Fachinformatiker, danach mehrere Jahre Anwendungsentwicklung und Betrieb von Java-EE-Anwendungen bei der Deutschen Rentenversicherung. Parallel zu Bachelor und Master in Angewandter Informatik an der HTW Berlin (Schwerpunkt Big Data) habe ich als Werkstudent bei adesso Java-Backends entwickelt.',
-		'Heute arbeite ich als Consultant an der Schnittstelle von Entwicklung und Betrieb: Ich entwickle Microservices mit Java und Spring Boot, plane Infrastruktur auf AWS und automatisiere Deployment und Betrieb mit Terraform, Ansible und CI/CD-Pipelines. Mir ist wichtig, dass Systeme nicht nur laufen, sondern sich zuverlässig ausrollen, überwachen und aktualisieren lassen.',
+		'Heute arbeite ich als Software & DevOps Engineer in Kundenprojekten an der Schnittstelle von Entwicklung und Betrieb: Ich entwickle Microservices mit Java und Spring Boot, plane Infrastruktur auf AWS und automatisiere Deployment und Betrieb mit Terraform, Ansible und CI/CD-Pipelines. Mir ist wichtig, dass Systeme nicht nur laufen, sondern sich zuverlässig ausrollen, überwachen und aktualisieren lassen.',
 		'Nebenbei betreue ich an der HTW Berlin Übungen zu Betriebssystemen.',
 	],
 	en: [
 		"I have worked in IT since 2010: I started with an apprenticeship in application development, then spent several years building and running Java EE applications at Germany's federal pension insurance. Alongside my bachelor's and master's degrees in Applied Computer Science at HTW Berlin (focus: big data), I built Java backends as a working student at adesso.",
-		"Today I work as a consultant where development meets operations: I build microservices with Java and Spring Boot, design infrastructure on AWS, and automate deployment and operations with Terraform, Ansible and CI/CD pipelines. I care about systems that don't just run, but can be rolled out, monitored and updated reliably.",
+		"Today I work as a software & DevOps engineer on client projects where development meets operations: I build microservices with Java and Spring Boot, design infrastructure on AWS, and automate deployment and operations with Terraform, Ansible and CI/CD pipelines. I care about systems that don't just run, but can be rolled out, monitored and updated reliably.",
 		'I also teach operating systems tutorials at HTW Berlin.',
 	],
 };
 
 /** Short profile paragraph for the CV. */
 export const cvProfile: Localized = {
-	de: 'Software- und DevOps-Engineer mit über 15 Jahren IT-Erfahrung. Ich arbeite als Consultant an der Schnittstelle von Entwicklung und Betrieb: Ich entwickle Microservices mit Java und Spring Boot, plane Infrastruktur auf AWS und automatisiere Deployment und Betrieb mit Terraform, Ansible und CI/CD-Pipelines. Mir ist wichtig, dass Systeme nicht nur laufen, sondern sich zuverlässig ausrollen, überwachen und aktualisieren lassen.',
-	en: "Software and DevOps engineer with more than 15 years in IT. I work as a consultant where development meets operations: I build microservices with Java and Spring Boot, design infrastructure on AWS, and automate deployment and operations with Terraform, Ansible and CI/CD pipelines. I care about systems that don't just run, but can be rolled out, monitored and updated reliably.",
+	de: 'Software- und DevOps-Engineer mit über 15 Jahren IT-Erfahrung. Ich arbeite in Kundenprojekten an der Schnittstelle von Entwicklung und Betrieb: Ich entwickle Microservices mit Java und Spring Boot, plane Infrastruktur auf AWS und automatisiere Deployment und Betrieb mit Terraform, Ansible und CI/CD-Pipelines. Mir ist wichtig, dass Systeme nicht nur laufen, sondern sich zuverlässig ausrollen, überwachen und aktualisieren lassen.',
+	en: "Software and DevOps engineer with more than 15 years in IT. I work on client projects where development meets operations: I build microservices with Java and Spring Boot, design infrastructure on AWS, and automate deployment and operations with Terraform, Ansible and CI/CD pipelines. I care about systems that don't just run, but can be rolled out, monitored and updated reliably.",
 };
 
 export const focusAreas: { title: Localized; text: Localized }[] = [
@@ -114,7 +114,7 @@ export const projects: Project[] = [
 			en: 'Microservice development, AWS architecture, deployment and operations',
 		},
 		result: {
-			de: '6 Microservices auf AWS, automatisierte Releases alle zwei Wochen, 8 angebundene Drittsysteme, u. a. CMS, automatische Textanalyse, VG Wort, Paywall und Web-Analytics.',
+			de: '6 Microservices auf AWS, automatisierte Releases alle zwei Wochen, 8 angebundene Drittsysteme, u. a. CMS, automatische Textanalyse, Verwertungsgesellschaft, Paywall und Web-Analytics.',
 			en: '6 microservices on AWS, automated releases every two weeks, 8 integrated third-party systems, including the CMS, automated text analysis, a copyright collecting society, paywall and web analytics.',
 		},
 		tech: ['Java', 'Vert.x', 'Node.js', 'AWS ECS', 'AWS Lambda', 'CloudFront', 'OpenSearch', 'Bitbucket Pipelines'],

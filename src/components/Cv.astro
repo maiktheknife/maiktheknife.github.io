@@ -1,0 +1,137 @@
+---
+/**
+ * Print layout for the public CV. Rendered at /cv/ and /en/cv/ and turned into
+ * PDFs in public/files/ by scripts/build-cv.sh. No address, phone, birth date
+ * or client names.
+ */
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import { SITE } from '../config';
+import {
+	certifications,
+	cvProfile,
+	education,
+	experience,
+	interests,
+	skills,
+	spokenLanguages,
+	teaching,
+	type Station,
+} from '../data/profile';
+import { ogLocales, toLang, useTranslations } from '../i18n/ui';
+import '../styles/cv.css';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const site = SITE.url.replace('https://', '');
+const links = [
+	{ href: `mailto:${SITE.email}`, text: SITE.email },
+	{ href: SITE.url, text: site },
+	{ href: SITE.links.github, text: SITE.links.github.replace('https://', '') },
+	{ href: SITE.links.xing, text: 'XING' },
+	{ href: SITE.links.credly, text: 'Credly' },
+].filter((l) => l.href && l.text);
+
+/** Keeps date ranges like "01/2022 – 10/2025" on one line. */
+const keepTogether = (text: string) => text.replaceAll(' – ', '\u00a0–\u00a0').replace(/(seit|since) /, '$1\u00a0');
+
+const sections: { heading: string; stations: Station[] }[] = [
+	{ heading: t('cv.experience'), stations: experience },
+	{ heading: t('cv.education'), stations: education },
+	{ heading: t('cv.teaching'), stations: [teaching] },
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<meta property="og:locale" content={ogLocales[lang]} />
+		<title>{t('cv.title')}</title>
+		<meta name="description" content={t('cv.description')} />
+	</head>
+	<body>
+		<header class="cv-header">
+			<div>
+				<h1>{SITE.name}</h1>
+				<p class="role">{SITE.role}</p>
+				<ul class="contact">
+					{
+						links.map((l) => (
+							<li>
+								<a href={l.href}>{l.text}</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+			<Picture
+				src={portrait}
+				alt=""
+				width={120}
+				height={120}
+				widths={[240]}
+				sizes="120px"
+				formats={['webp']}
+				class="photo"
+			/>
+		</header>
+
+		<section>
+			<h2>{t('cv.profile')}</h2>
+			<p>{cvProfile[lang]}</p>
+		</section>
+
+		<section>
+			<h2>{t('cv.skills')}</h2>
+			<dl class="skills">
+				{
+					skills.map((s) => (
+						<>
+							<dt>{s.label[lang]}</dt>
+							<dd>{s.items}</dd>
+						</>
+					))
+				}
+			</dl>
+		</section>
+
+		{
+			sections.map((section) => (
+				<section>
+					<h2>{section.heading}</h2>
+					{section.stations.map((station) => (
+						<div class="station">
+							<span class="period">{keepTogether(station.period[lang])}</span>
+							<div>
+								<strong>{station.title[lang]}</strong>, {station.org[lang]}
+								{station.details && (
+									<ul>
+										{station.details.map((d) => (
+											<li>{d[lang]}</li>
+										))}
+									</ul>
+								)}
+							</div>
+						</div>
+					))}
+				</section>
+			))
+		}
+
+		<section class="columns">
+			<div>
+				<h2>{t('cv.certs')}</h2>
+				<ul class="plain">{certifications.map((c) => <li>{c}</li>)}</ul>
+			</div>
+			<div>
+				<h2>{t('cv.languages')}</h2>
+				<ul class="plain">{spokenLanguages.map((l) => <li>{l[lang]}</li>)}</ul>
+				<h2>{t('cv.interests')}</h2>
+				<p>{interests[lang]}</p>
+			</div>
+		</section>
+	</body>
+</html>

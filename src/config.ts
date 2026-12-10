@@ -10,6 +10,8 @@ export const SITE = {
 		de: '/files/max-menzel-lebenslauf.pdf',
 		en: '/files/max-menzel-cv-en.pdf',
 	},
+	/** Google Search Console ownership token (URL-prefix property, HTML tag method). */
+	googleSiteVerification: 'VGqlP_nomRH7npTHoZ-Ygw093Bf1Gnd5RpRQ3L45Gjo',
 	/** Postal address for the legal notice (§ 5 DDG); a c/o address service works too. */
 	imprint: {
 		street: '',

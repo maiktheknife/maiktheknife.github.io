@@ -70,6 +70,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <title>{title}</title>
+{SITE.googleSiteVerification && <meta name="google-site-verification" content={SITE.googleSiteVerification} />}
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {

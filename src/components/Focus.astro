@@ -1,0 +1,31 @@
+---
+import { focusAreas } from '../data/profile';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="focus" class="section" aria-labelledby="focus-heading">
+	<h2 id="focus-heading">{t('focus.heading')}</h2>
+	<ul class="cards">
+		{
+			focusAreas.map((area) => (
+				<li class="card">
+					<h3>{area.title[lang]}</h3>
+					<p>{area.text[lang]}</p>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	.cards {
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	}
+</style>

@@ -1,0 +1,97 @@
+---
+import { moreProjects, projects } from '../data/profile';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="projects" class="section" aria-labelledby="projects-heading">
+	<h2 id="projects-heading">{t('projects.heading')}</h2>
+	<ul class="cards">
+		{
+			projects.map((project) => (
+				<li class="card">
+					<article>
+						<h3>{project.title[lang]}</h3>
+						<p class="meta">
+							{project.period[lang]} · {project.team[lang]}
+						</p>
+						<dl>
+							<dt>{t('projects.situation')}</dt>
+							<dd>{project.situation[lang]}</dd>
+							<dt>{t('projects.role')}</dt>
+							<dd>{project.role[lang]}</dd>
+							<dt>{t('projects.result')}</dt>
+							<dd>{project.result[lang]}</dd>
+						</dl>
+						<ul class="tags" aria-label={t('projects.tech')}>
+							{project.tech.map((tech) => <li>{tech}</li>)}
+						</ul>
+					</article>
+				</li>
+			))
+		}
+	</ul>
+
+	<h3 class="more-heading">{t('projects.more')}</h3>
+	<ul class="more">
+		{
+			moreProjects.map((project) => (
+				<li>
+					<strong>{project.title[lang]}</strong> ({project.period}): {project.summary[lang]}
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	.cards {
+		grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+	}
+
+	@media (max-width: 30rem) {
+		.cards {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.meta {
+		margin: 0 0 var(--space-3);
+		color: var(--color-muted);
+		font-size: 0.9rem;
+	}
+
+	dl {
+		margin: 0 0 var(--space-3);
+	}
+
+	dt {
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	dd {
+		margin: 0 0 var(--space-2);
+	}
+
+	.more-heading {
+		margin-top: var(--space-5);
+	}
+
+	.more {
+		padding-left: var(--space-4);
+	}
+
+	.more li + li {
+		margin-top: var(--space-2);
+	}
+</style>

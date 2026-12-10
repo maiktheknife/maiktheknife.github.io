@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+
+const { street, postalCodeCity } = SITE.imprint;
+---
+
+<BaseLayout
+	title={`Datenschutzerklärung – ${SITE.name}`}
+	description={`Datenschutzerklärung der Website von ${SITE.name}.`}
+	path="datenschutz"
+	singleLanguage
+>
+	<article class="section prose legal">
+		<h1>Datenschutzerklärung</h1>
+
+		<h2>Verantwortlicher</h2>
+		<p>
+			{SITE.name}<br />
+			{street}<br />
+			{postalCodeCity}<br />
+			E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+		</p>
+
+		<h2>Kurz gesagt</h2>
+		<p>
+			Diese Website setzt keine Cookies, verwendet kein Tracking und keine Analyse-Tools und lädt
+			keine Schriften, Skripte oder sonstigen Inhalte von Drittanbietern. Es gibt kein
+			Kontaktformular.
+		</p>
+
+		<h2>Hosting durch GitHub Pages</h2>
+		<p>
+			Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P.
+			Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seiten verarbeitet GitHub
+			technisch notwendige Daten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs, die
+			aufgerufene Seite sowie Browser- und Systeminformationen, und speichert diese in Server-Logs.
+			Das dient der sicheren und stabilen Auslieferung der Website.
+		</p>
+		<p>
+			Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer
+			zuverlässigen und sicheren Bereitstellung dieser Website. Dabei können Daten in die USA
+			übermittelt werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere
+			Informationen finden Sie in der
+			<a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+				>Datenschutzerklärung von GitHub</a
+			>.
+		</p>
+
+		<h2>Kontakt per E-Mail</h2>
+		<p>
+			Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Adresse und die Inhalte Ihrer
+			Nachricht, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO,
+			wenn es um ein mögliches Vertrags- oder Arbeitsverhältnis geht, sonst Art. 6 Abs. 1 lit. f
+			DSGVO. Ich lösche die Daten, sobald sie für den Zweck nicht mehr nötig sind und keine
+			gesetzlichen Aufbewahrungspflichten bestehen.
+		</p>
+
+		<h2>Externe Links</h2>
+		<p>
+			Diese Website verlinkt auf externe Angebote wie GitHub, XING und Credly. Erst wenn Sie einem
+			solchen Link folgen, gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
+		</p>
+
+		<h2>Ihre Rechte</h2>
+		<p>
+			Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17),
+			Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen
+			die Verarbeitung (Art. 21 DSGVO). Wenden Sie sich dazu einfach per E-Mail an mich. Außerdem
+			können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).
+		</p>
+	</article>
+</BaseLayout>

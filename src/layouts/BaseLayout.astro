@@ -1,6 +1,8 @@
 ---
 import SEO from '../components/SEO.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { toLang } from '../i18n/ui';
 import '../styles/global.css';
 
@@ -8,9 +10,12 @@ interface Props {
 	title: string;
 	description: string;
 	path?: string;
+	/** Set for pages that exist in one language only; skips hreflang alternates. */
+	singleLanguage?: boolean;
+	noindex?: boolean;
 }
 
-const { title, description, path = '' } = Astro.props;
+const { title, description, path = '', singleLanguage = false, noindex = false } = Astro.props;
 const lang = toLang(Astro.currentLocale);
 ---
 
@@ -22,14 +27,17 @@ const lang = toLang(Astro.currentLocale);
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<SEO lang={lang} title={title} description={description} path={path} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<SEO lang={lang} title={title} description={description} path={path} singleLanguage={singleLanguage} />
 	</head>
 	<body>
 		<header class="site-header">
-			<LanguageSwitcher lang={lang} path={path} />
+			<SiteNav lang={lang} />
+			<LanguageSwitcher lang={lang} path={singleLanguage ? '' : path} />
 		</header>
 		<main>
 			<slot />
 		</main>
+		<SiteFooter lang={lang} />
 	</body>
 </html>

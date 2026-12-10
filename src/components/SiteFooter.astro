@@ -1,0 +1,46 @@
+---
+import { SITE } from '../config';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<p>
+		{t('footer.earlier')} <a href={SITE.links.github}>GitHub</a>.
+	</p>
+	<p>{t('footer.interests')}</p>
+	<p class="legal">
+		<span>© {year} {SITE.name}</span>
+		<a href="/impressum/" hreflang="de">{t('footer.imprint')}</a>
+		<a href="/datenschutz/" hreflang="de">{t('footer.privacy')}</a>
+	</p>
+</footer>
+
+<style>
+	.site-footer {
+		max-width: var(--content-width);
+		margin: var(--space-6) auto 0;
+		padding: var(--space-5) var(--space-3);
+		border-top: 1px solid var(--color-border);
+		color: var(--color-muted);
+		font-size: 0.9rem;
+	}
+
+	p {
+		margin: 0 0 var(--space-2);
+	}
+
+	.legal {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin-top: var(--space-3);
+	}
+</style>

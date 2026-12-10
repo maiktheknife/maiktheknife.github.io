@@ -1,0 +1,68 @@
+---
+import { education, experience, teaching } from '../data/profile';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const groups = [
+	{ heading: t('experience.work'), stations: experience },
+	{ heading: t('experience.education'), stations: education },
+	{ heading: t('experience.teaching'), stations: [teaching] },
+];
+---
+
+<section id="experience" class="section" aria-labelledby="experience-heading">
+	<h2 id="experience-heading">{t('experience.heading')}</h2>
+	{
+		groups.map((group) => (
+			<>
+				<h3>{group.heading}</h3>
+				<ol class="timeline">
+					{group.stations.map((station) => (
+						<li>
+							<span class="period">{station.period[lang]}</span>
+							<span>
+								<strong>{station.title[lang]}</strong>
+								<br />
+								{station.org[lang]}
+							</span>
+						</li>
+					))}
+				</ol>
+			</>
+		))
+	}
+</section>
+
+<style>
+	.timeline {
+		list-style: none;
+		margin: 0 0 var(--space-4);
+		padding: 0;
+		border-left: 2px solid var(--color-border);
+	}
+
+	.timeline li {
+		display: grid;
+		grid-template-columns: 11rem 1fr;
+		gap: var(--space-3);
+		padding: 0 0 var(--space-3) var(--space-3);
+	}
+
+	.period {
+		color: var(--color-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	@media (max-width: 40rem) {
+		.timeline li {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
+	}
+</style>

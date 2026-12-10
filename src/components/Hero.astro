@@ -48,9 +48,9 @@ const profiles = [
 			)
 		}
 		{
-			SITE.cvUrl && (
+			SITE.cv[lang] && (
 				<li>
-					<a class="button" href={SITE.cvUrl}>
+					<a class="button" href={SITE.cv[lang]} type="application/pdf">
 						{t('cta.cv')}
 					</a>
 				</li>

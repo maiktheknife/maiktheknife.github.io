@@ -1,6 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
+import KeyFacts from './KeyFacts.astro';
+import About from './About.astro';
+import Focus from './Focus.astro';
+import Projects from './Projects.astro';
+import Experience from './Experience.astro';
+import Certifications from './Certifications.astro';
+import Contact from './Contact.astro';
 import { toLang, useTranslations } from '../i18n/ui';
 
 const lang = toLang(Astro.currentLocale);
@@ -9,6 +16,11 @@ const t = useTranslations(lang);
 
 <BaseLayout title={t('meta.title')} description={t('meta.description')}>
 	<Hero lang={lang} />
-	<!-- Sections from .planning/02-struktur.md follow here: key facts, focus areas, projects,
-	     career, certifications, contact. -->
+	<KeyFacts lang={lang} />
+	<About lang={lang} />
+	<Focus lang={lang} />
+	<Projects lang={lang} />
+	<Experience lang={lang} />
+	<Certifications lang={lang} />
+	<Contact lang={lang} />
 </BaseLayout>

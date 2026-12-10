@@ -1,0 +1,33 @@
+---
+import { SITE } from '../config';
+import { certifications } from '../data/profile';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="certifications" class="section" aria-labelledby="certs-heading">
+	<h2 id="certs-heading">{t('certs.heading')}</h2>
+	<ul class="cards">
+		{certifications.map((cert) => <li class="card">{cert}</li>)}
+	</ul>
+	{
+		SITE.links.credly && (
+			<p>
+				<a href={SITE.links.credly}>{t('certs.credly')}</a>
+			</p>
+		)
+	}
+</section>
+
+<style>
+	.cards {
+		grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+		font-weight: 600;
+	}
+</style>

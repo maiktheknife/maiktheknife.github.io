@@ -167,6 +167,15 @@ html {
 	color: var(--color-bg);
 }
 
+/* Minimum tap target size for inline links in chrome (WCAG 2.5.8). */
+.site-header a,
+.site-footer a,
+.section p > a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 24px;
+}
+
 .visually-hidden {
 	position: absolute;
 	width: 1px;

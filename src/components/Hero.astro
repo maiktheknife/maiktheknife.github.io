@@ -1,0 +1,117 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import { SITE } from '../config';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const profiles = [
+	{ href: SITE.links.github, label: t('link.github'), text: 'GitHub' },
+	{ href: SITE.links.linkedin, label: t('link.linkedin'), text: 'LinkedIn' },
+	{ href: SITE.links.xing, label: t('link.xing'), text: 'XING' },
+].filter((p) => p.href !== '');
+---
+
+<section class="hero">
+	<Picture
+		src={portrait}
+		alt={t('hero.photoAlt')}
+		width={240}
+		height={240}
+		widths={[240, 480]}
+		sizes="240px"
+		formats={['avif', 'webp']}
+		loading="eager"
+		fetchpriority="high"
+		class="hero-photo"
+	/>
+	<h1>
+		{SITE.name}
+		<span class="role">{SITE.role}</span>
+	</h1>
+	<p class="tagline">{t('hero.tagline')}</p>
+
+	<ul class="actions">
+		{
+			SITE.email && (
+				<li>
+					<a class="button primary" href={`mailto:${SITE.email}`}>
+						{t('cta.contact')}
+					</a>
+				</li>
+			)
+		}
+		{
+			SITE.cvUrl && (
+				<li>
+					<a class="button" href={SITE.cvUrl}>
+						{t('cta.cv')}
+					</a>
+				</li>
+			)
+		}
+		{
+			profiles.map((p) => (
+				<li>
+					<a class="button" href={p.href} aria-label={p.label} rel="me">
+						{p.text}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	.hero {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-3);
+		padding-block: var(--space-6);
+		text-align: center;
+	}
+
+	.hero :global(.hero-photo) {
+		width: 240px;
+		height: 240px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	h1 {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+		font-size: clamp(2rem, 5vw, 3rem);
+		line-height: 1.1;
+	}
+
+	.role {
+		color: var(--color-accent);
+		font-size: 0.5em;
+		font-weight: 600;
+	}
+
+	.tagline {
+		max-width: 38ch;
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 1.25rem;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-2);
+		list-style: none;
+		margin: var(--space-2) 0 0;
+		padding: 0;
+	}
+</style>

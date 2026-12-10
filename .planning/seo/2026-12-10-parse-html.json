@@ -1,0 +1,182 @@
+{
+  "title": "Max Menzel homepage \u2013 Welcome to My Site",
+  "meta_description": "",
+  "meta_robots": "noindex, nofollow",
+  "canonical": null,
+  "h1": [
+    "Max Menzel",
+    "Welcome to My Site"
+  ],
+  "h2": [],
+  "h3": [],
+  "heading_outline": [
+    {
+      "level": 1,
+      "text": "Max Menzel"
+    },
+    {
+      "level": 1,
+      "text": "Welcome to My Site"
+    }
+  ],
+  "images": [
+    {
+      "src": "https://maiktheknife.github.io/images/profile.jpg",
+      "alt": "Max Menzel",
+      "width": null,
+      "height": null,
+      "loading": null,
+      "lazy_method": "none",
+      "resolved_src": null,
+      "srcset_candidates": [],
+      "decorative": false,
+      "served_format": "jpeg",
+      "served_bytes": 57586,
+      "negotiated": false,
+      "probe_error": null,
+      "probed_src": "https://maiktheknife.github.io/images/profile.jpg"
+    },
+    {
+      "src": "https://maiktheknife.github.io/images/img_parallax3.jpg",
+      "alt": "Our Menu",
+      "width": null,
+      "height": null,
+      "loading": null,
+      "lazy_method": "none",
+      "resolved_src": null,
+      "srcset_candidates": [],
+      "decorative": false,
+      "served_format": "jpeg",
+      "served_bytes": 2892317,
+      "negotiated": false,
+      "probe_error": null,
+      "probed_src": "https://maiktheknife.github.io/images/img_parallax3.jpg"
+    }
+  ],
+  "links": {
+    "internal": [
+      {
+        "href": "https://maiktheknife.github.io",
+        "text": "",
+        "rel": []
+      },
+      {
+        "href": "https://maiktheknife.github.io",
+        "text": "Max Menzel",
+        "rel": []
+      },
+      {
+        "href": "https://maiktheknife.github.io/pages/about.html#about",
+        "text": "about",
+        "rel": []
+      },
+      {
+        "href": "https://maiktheknife.github.io/pages/projects.html#projects",
+        "text": "projects",
+        "rel": []
+      },
+      {
+        "href": "https://maiktheknife.github.io/pages/resume.html#resume",
+        "text": "R\u00e9sum\u00e9",
+        "rel": []
+      },
+      {
+        "href": "https://maiktheknife.github.io",
+        "text": "Home",
+        "rel": []
+      },
+      {
+        "href": "https://maiktheknife.github.io/archives.html",
+        "text": "Archives",
+        "rel": []
+      },
+      {
+        "href": "https://maiktheknife.github.io/categories.html",
+        "text": "Categories",
+        "rel": []
+      },
+      {
+        "href": "https://maiktheknife.github.io/tags.html",
+        "text": "Tags",
+        "rel": []
+      },
+      {
+        "href": "https://maiktheknife.github.io/feeds/all.atom.xml",
+        "text": "Atom",
+        "rel": []
+      }
+    ],
+    "external": [
+      {
+        "href": "https://github.com/maiktheknife",
+        "text": "",
+        "rel": []
+      },
+      {
+        "href": "https://www.xing.com/profile/Maximilian_Menzel4",
+        "text": "",
+        "rel": []
+      },
+      {
+        "href": "https://soundcloud.com/maxmenzel",
+        "text": "",
+        "rel": []
+      },
+      {
+        "href": "http://getpelican.com",
+        "text": "Pelican",
+        "rel": []
+      },
+      {
+        "href": "https://github.com/alexandrevicenzi/flex",
+        "text": "Flex",
+        "rel": []
+      },
+      {
+        "href": "http://alexandrevicenzi.com",
+        "text": "Alexandre Vicenzi",
+        "rel": []
+      }
+    ]
+  },
+  "schema": [
+    {
+      "@context": "http://schema.org",
+      "@type": "Blog",
+      "name": " Max Menzel homepage ",
+      "url": "https://maiktheknife.github.io",
+      "image": "/images/profile.jpg",
+      "description": ""
+    }
+  ],
+  "schema_invalid": {
+    "count": 0,
+    "samples": []
+  },
+  "open_graph": {
+    "og:site_name": "Max Menzel homepage",
+    "og:type": "blog",
+    "og:title": "Max Menzel homepage",
+    "og:description": "",
+    "og:locale": "en_US",
+    "og:url": "https://maiktheknife.github.io",
+    "og:image": "/images/profile.jpg"
+  },
+  "twitter_card": {},
+  "word_count": 22,
+  "hreflang": [],
+  "hidden_text": {
+    "chars": 0,
+    "by_source": {
+      "comment": 0,
+      "template": 0,
+      "noscript": 0,
+      "hidden_attr": 0,
+      "aria_hidden": 0,
+      "inline_style": 0,
+      "sr_only_class": 0
+    },
+    "collapsed_chars": 0,
+    "samples": []
+  }
+}

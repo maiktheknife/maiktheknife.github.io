@@ -1,0 +1,66 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import { SITE } from '../config';
+import { defaultLang, languages, ogLocales, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	title: string;
+	description: string;
+	/** Path without locale prefix, e.g. "" for the home page. */
+	path?: string;
+}
+
+const { lang, title, description, path = '' } = Astro.props;
+
+const canonical = getAbsoluteLocaleUrl(lang, path);
+const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
+	lang: l,
+	href: getAbsoluteLocaleUrl(l, path),
+}));
+const ogImage = new URL(SITE.ogImage, SITE.url).href;
+
+const sameAs = Object.values(SITE.links).filter((url) => url !== '');
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: SITE.name,
+	jobTitle: SITE.role,
+	url: canonical,
+	image: ogImage,
+	worksFor: { '@type': 'Organization', name: 'just.nerds GmbH' },
+	alumniOf: { '@type': 'CollegeOrUniversity', name: 'HTW Berlin' },
+	hasCredential: {
+		'@type': 'EducationalOccupationalCredential',
+		name: 'AWS Certified Solutions Architect – Associate',
+	},
+	knowsAbout: ['Java', 'Spring Boot', 'AWS', 'Kubernetes', 'Terraform', 'Ansible', 'DevOps'],
+	sameAs,
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+<link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLang, path)} />
+
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content={ogLocales[lang]} />
+{
+	(Object.keys(ogLocales) as Lang[])
+		.filter((l) => l !== lang)
+		.map((l) => <meta property="og:locale:alternate" content={ogLocales[l]} />)
+}
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<script type="application/ld+json" set:html={JSON.stringify(person)} />

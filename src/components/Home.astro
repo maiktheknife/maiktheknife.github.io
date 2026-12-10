@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import { toLang, useTranslations } from '../i18n/ui';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t('meta.title')} description={t('meta.description')}>
+	<Hero lang={lang} />
+	<!-- Sections from .planning/02-struktur.md follow here: key facts, focus areas, projects,
+	     career, certifications, contact. -->
+</BaseLayout>

@@ -34,7 +34,7 @@ export const ui = {
 		'hero.tagline': 'From code to cluster: Java development, AWS and infrastructure as code.',
 		'hero.photoAlt': 'Portrait of Max Menzel',
 		'cta.contact': 'Contact',
-		'cta.cv': 'Résumé (PDF)',
+		'cta.cv': 'CV (PDF)',
 		'link.github': 'GitHub profile',
 		'link.xing': 'XING profile',
 		'link.linkedin': 'LinkedIn profile',

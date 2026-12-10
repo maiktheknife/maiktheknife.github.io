@@ -10,14 +10,14 @@
 
 ## 2. Setup
 - [x] Pages-Repo `maiktheknife.github.io` geklont, alter Inhalt entfernt
-- [ ] Pages-Source auf „GitHub Actions“ umstellen (Settings → Pages, manuell)
+- [x] Pages-Source auf „GitHub Actions“ umgestellt (per `gh api`)
 - [x] `.planning/` und Bilder ins Pages-Repo übernommen
       (`src/assets/portrait.jpg` 1000×1000, `public/images/profile-square.jpg`)
 - [x] Astro-Grundgerüst: i18n (DE `/`, EN `/en/`), `<SEO>`-Komponente, Hero, Sprachumschalter,
       plain CSS mit Variablen + Dark Mode, Sitemap, `robots.txt`
 - [x] Lokale Vorschau läuft (`npm run dev` / `npm run preview`)
 - [x] GitHub-Actions-Workflow (`withastro/action` + `deploy-pages`), Dependabot
-- [ ] Erster Commit + Push
+- [x] Erster Commit + Push
 
 ## 3. Inhalte
 - [ ] Texte finalisieren (Hero, Über mich, Fallbeispiele, Werdegang)

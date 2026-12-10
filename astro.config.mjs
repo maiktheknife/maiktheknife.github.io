@@ -18,7 +18,7 @@ export default defineConfig({
 			filter: (page) => !/\/cv\/$/.test(page),
 			i18n: {
 				defaultLocale: 'de',
-				locales: { de: 'de-DE', en: 'en-US' },
+				locales: { de: 'de', en: 'en' },
 			},
 		}),
 	],

@@ -11,6 +11,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
+const heroStack = ['Java', 'Spring Boot', 'AWS', 'Kubernetes', 'Terraform', 'Ansible'];
+
 const profiles = [
 	{ href: SITE.links.github, label: t('link.github'), text: 'GitHub' },
 	{ href: SITE.links.xing, label: t('link.xing'), text: 'XING' },
@@ -24,8 +26,8 @@ const profiles = [
 		alt={t('hero.photoAlt')}
 		width={240}
 		height={240}
-		widths={[240, 480]}
-		sizes="240px"
+		widths={[140, 240, 280, 480]}
+		sizes="(max-width: 30rem) 140px, 240px"
 		formats={['avif', 'webp']}
 		loading="eager"
 		fetchpriority="high"
@@ -33,9 +35,13 @@ const profiles = [
 	/>
 	<h1>
 		{SITE.name}
+		<span class="visually-hidden"> – </span>
 		<span class="role">{SITE.role}</span>
 	</h1>
 	<p class="tagline">{t('hero.tagline')}</p>
+	<ul class="tags stack" aria-label={t('hero.stack')}>
+		{heroStack.map((tech) => <li>{tech}</li>)}
+	</ul>
 
 	<ul class="actions">
 		{
@@ -103,6 +109,21 @@ const profiles = [
 		margin: 0;
 		color: var(--color-muted);
 		font-size: 1.25rem;
+	}
+
+	.stack {
+		justify-content: center;
+	}
+
+	@media (max-width: 30rem) {
+		.hero {
+			padding-block: var(--space-4);
+		}
+
+		.hero :global(.hero-photo) {
+			width: 140px;
+			height: 140px;
+		}
 	}
 
 	.actions {

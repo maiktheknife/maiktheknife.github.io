@@ -14,11 +14,12 @@ export const ogLocales: Record<Lang, string> = {
 
 export const ui = {
 	de: {
-		'meta.title': 'Max Menzel – Software & DevOps Engineer (Java, AWS)',
+		'meta.title': 'Max Menzel – Java-Entwickler & DevOps Engineer (AWS)',
 		'meta.description':
 			'Software- & DevOps-Engineer mit 15+ Jahren IT-Erfahrung: Java-Backends mit Spring Boot, AWS-Architektur, Kubernetes und Infrastructure as Code.',
 		'hero.tagline': 'Vom Code bis zum Cluster: Java-Entwicklung, AWS und Infrastructure as Code.',
 		'hero.photoAlt': 'Porträt von Max Menzel',
+		'hero.stack': 'Kernstack',
 		'cta.contact': 'Kontakt',
 		'cta.cv': 'Lebenslauf (PDF)',
 		'link.github': 'GitHub-Profil',
@@ -66,11 +67,12 @@ export const ui = {
 		'cv.interests': 'Interessen',
 	},
 	en: {
-		'meta.title': 'Max Menzel – Software & DevOps Engineer (Java, AWS)',
+		'meta.title': 'Max Menzel – Software & DevOps Engineer (Java, AWS, Kubernetes)',
 		'meta.description':
 			'Software & DevOps engineer with 15+ years in IT: Java backends with Spring Boot, AWS architecture, Kubernetes and infrastructure as code.',
 		'hero.tagline': 'From code to cluster: Java development, AWS and infrastructure as code.',
 		'hero.photoAlt': 'Portrait of Max Menzel',
+		'hero.stack': 'Core stack',
 		'cta.contact': 'Contact',
 		'cta.cv': 'CV (PDF)',
 		'link.github': 'GitHub profile',

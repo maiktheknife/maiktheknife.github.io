@@ -81,5 +81,5 @@ Verworfen:
 - [ ] Öffentlicher Lebenslauf als PDF (ohne Adresse, Telefon, Geburtsdatum, ohne Kundennamen)
 - [ ] LinkedIn-URL (XING noch aktiv?)
 - [ ] E-Mail-Adresse für den `mailto:`-Link festlegen
-- [ ] AWS-Badge-Links (Credly)
+- [x] AWS-Badge-Links (Credly): https://www.credly.com/users/maximilian-menzel.402dea59/badges/credly
 - [ ] Impressum-Daten (Pflicht prüfen)

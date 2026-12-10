@@ -24,6 +24,7 @@ export const ui = {
 		'link.github': 'GitHub-Profil',
 		'link.xing': 'XING-Profil',
 		'link.linkedin': 'LinkedIn-Profil',
+		'link.credly': 'Zertifikate auf Credly',
 		'nav.language': 'Sprache wählen',
 	},
 	en: {
@@ -37,6 +38,7 @@ export const ui = {
 		'link.github': 'GitHub profile',
 		'link.xing': 'XING profile',
 		'link.linkedin': 'LinkedIn profile',
+		'link.credly': 'Certifications on Credly',
 		'nav.language': 'Choose language',
 	},
 } as const satisfies Record<Lang, Record<string, string>>;

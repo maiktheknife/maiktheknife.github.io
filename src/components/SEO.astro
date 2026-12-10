@@ -1,6 +1,7 @@
 ---
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { SITE } from '../config';
+import { certifications } from '../data/profile';
 import { defaultLang, languages, ogLocales, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -23,22 +24,48 @@ const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
 const ogImage = new URL(SITE.ogImage, SITE.url).href;
 
 const sameAs = Object.values(SITE.links).filter((url) => url !== '');
+const home = `${SITE.url}/`;
+const personId = `${home}#person`;
+
+// One Person entity shared by all pages and languages (same @id); the home
+// pages additionally declare themselves as ProfilePage about that person.
 const person = {
-	'@context': 'https://schema.org',
 	'@type': 'Person',
+	'@id': personId,
 	name: SITE.name,
+	alternateName: ['Maximilian Menzel', 'maiktheknife'],
+	givenName: 'Max',
+	familyName: 'Menzel',
 	jobTitle: SITE.role,
-	url: canonical,
+	url: home,
 	image: ogImage,
 	worksFor: { '@type': 'Organization', name: 'just.nerds GmbH' },
-	alumniOf: { '@type': 'CollegeOrUniversity', name: 'HTW Berlin' },
-	hasCredential: {
+	alumniOf: { '@type': 'CollegeOrUniversity', name: 'HTW Berlin', url: 'https://www.htw-berlin.de/' },
+	hasCredential: certifications.map((name) => ({
 		'@type': 'EducationalOccupationalCredential',
-		name: 'AWS Certified Solutions Architect – Associate',
-	},
-	knowsAbout: ['Java', 'Spring Boot', 'AWS', 'Kubernetes', 'Terraform', 'Ansible', 'DevOps'],
+		name,
+		credentialCategory: 'certification',
+		recognizedBy: { '@type': 'Organization', name: 'Amazon Web Services' },
+	})),
+	knowsLanguage: ['de', 'en'],
+	knowsAbout: ['Java', 'Kotlin', 'Spring Boot', 'AWS', 'Kubernetes', 'Terraform', 'Ansible', 'CI/CD', 'DevOps'],
 	sameAs,
 };
+const graph =
+	path === ''
+		? [
+				{
+					'@type': 'ProfilePage',
+					'@id': `${canonical}#profilepage`,
+					url: canonical,
+					name: title,
+					inLanguage: lang,
+					mainEntity: { '@id': personId },
+				},
+				person,
+			]
+		: [person];
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <title>{title}</title>
@@ -73,4 +100,4 @@ const person = {
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 
-<script type="application/ld+json" set:html={JSON.stringify(person)} />
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

@@ -25,3 +25,8 @@ pnpm-debug.log*
 
 # private planning notes, kept locally only
 .planning/
+
+graphify-out/
+
+# Archify diagram output
+.archify/

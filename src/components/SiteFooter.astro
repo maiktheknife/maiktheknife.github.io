@@ -8,7 +8,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
@@ -17,7 +16,7 @@ const year = new Date().getFullYear();
 	</p>
 	<p>{t('footer.interests')}</p>
 	<p class="legal">
-		<span>© {year} {SITE.name}</span>
+		<span>© {SITE.name}</span>
 		<a href="/impressum/" hreflang="de">{t('footer.imprint')}</a>
 		<a href="/datenschutz/" hreflang="de">{t('footer.privacy')}</a>
 	</p>

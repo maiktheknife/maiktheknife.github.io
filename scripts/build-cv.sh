@@ -17,6 +17,7 @@ for _ in $(seq 1 50); do
 	curl -sf "http://localhost:$PORT/cv/" >/dev/null && break
 	sleep 0.2
 done
+curl -sf "http://localhost:$PORT/cv/" >/dev/null || { echo "Preview server did not start on port $PORT" >&2; exit 1; }
 
 mkdir -p "$OUT"
 render() {

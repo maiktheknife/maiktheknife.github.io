@@ -14,8 +14,8 @@ export const SITE = {
 	googleSiteVerification: 'VGqlP_nomRH7npTHoZ-Ygw093Bf1Gnd5RpRQ3L45Gjo',
 	/** Postal address for the legal notice (§ 5 DDG); a c/o address service works too. */
 	imprint: {
-		street: '',
-		postalCodeCity: '',
+		street: 'Alte Dorfstr. 39',
+		postalCodeCity: '16766 Kremmen',
 		/** Optional second fast contact channel besides email. */
 		phone: '',
 	},
